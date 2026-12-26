@@ -30,10 +30,11 @@ sources:
     id: "arXiv:2505.00944"
     type: paper
     location: "https://arxiv.org/abs/2505.00944v2"
-    relationship: background
+    relationship: independently-proves
     note: >-
       Section 3.2 suggests that uniform laws are extremal for all 0 < p < q. This is the statement proved
-      here. The theorems of the paper concern the reverse comparison and are not formalized.
+      here; the paper does not contain a proof of it. The theorems of the paper concern the reverse
+      comparison and are not formalized.
     author_endorsement: not-contacted
 
 status:
