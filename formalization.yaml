@@ -1,0 +1,93 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Sharp forward comparison of moments for centered log-concave laws"
+  description: >-
+    For a mean-zero real random variable with a log-concave density and 0 < p < q, the ratio of the p-norm to
+    the q-norm is at most (q+1)^(1/q)/(p+1)^(1/p), with equality exactly for uniform laws on symmetric
+    intervals. The function s -> log((1+s) E|X|^s) is convex on [0, infinity).
+  authors:
+    - name: "Yoshitsugu Kojima"
+      github: "YK-math"
+      orcid: "0009-0001-7629-4055"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Yoshitsugu Kojima"
+
+classification:
+  arxiv: [math.PR, math.FA]
+  msc2020: [60E15, 26D15, 52A40]
+
+sources:
+  - title: >-
+      From simplex slicing to sharp reverse Hölder inequalities
+    authors:
+      - "James Melbourne"
+      - "Michael Roysdon"
+      - "Colin Tang"
+      - "Tomasz Tkocz"
+    id: "arXiv:2505.00944"
+    type: paper
+    location: "https://arxiv.org/abs/2505.00944v2"
+    relationship: background
+    note: >-
+      Section 3.2 suggests that uniform laws are extremal for all 0 < p < q. This is the statement proved
+      here. The theorems of the paper concern the reverse comparison and are not formalized.
+    author_endorsement: not-contacted
+
+status:
+  scope: >-
+    The comparison is proved for all 0 < p < q together with the equality case, for densities and for random
+    variables. Negative exponents are not treated. The informal note also contains a result on birth-death
+    processes, which is not formalized.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["Astra 6.3"]
+      framework: "Astra"
+      tool_setup: "AI-generated theorems and informal proof"
+    - method: agent
+      models: ["Claude Opus 5.6"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Reorganization of the proof; Lean definitions, statements, and proofs; literature check;
+        preparation of the Challenge, Solution, and metadata files
+  notes: >-
+    The theorems, the proofs, the Lean code, and this documentation were produced primarily by AI systems
+    at the request of the maintainer. No human expert has checked them.
+
+fidelity:
+  divergences: >-
+    Log-concavity is stated as f(x)^a f(y)^b <= f(ax+by) for all a, b >= 0 with a+b=1 and f >= 0, with real
+    powers and 0^0 = 1. Uniqueness in the equality case is up to sets of measure zero.
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "Claude (AI system)"
+  notes: >-
+    An AI system compared the formal statements with the statement suggested in the literature. No human
+    expert has reviewed the work, and it has not been peer reviewed.
+
+alignment:
+  namespace: LogConcaveMoments
+  statements:
+    - source: "s -> log((1+s) E|X|^s) is convex on [0, infinity) for mean-zero log-concave densities"
+      lean: LogConcaveMoments.logConvex_moments
+      module: Solution
+      status: proved
+    - source: "Sharp comparison of the p-norm and the q-norm for 0 < p < q, with equality only for uniform laws"
+      lean: LogConcaveMoments.forward_holder
+      module: Solution
+      status: proved
+    - source: "The same comparison for a random variable with mean zero and a log-concave density"
+      lean: LogConcaveMoments.forward_holder_rv
+      module: Solution
+      status: proved
+
+acknowledgements: "Lean, Mathlib, and the Palomar submission template."

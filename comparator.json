@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "LogConcaveMoments.logConvex_moments",
+    "LogConcaveMoments.forward_holder",
+    "LogConcaveMoments.forward_holder_rv"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
